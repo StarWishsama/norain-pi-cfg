@@ -25,14 +25,13 @@
     "npm:@juicesharp/rpiv-warp",
     "https://github.com/StarWishsama/pi-turing-usage.git",
     "https://github.com/ayghri/i-have-adhd",
-    "npm:@narumitw/pi-herdr",
-    "npm:@gotgenes/pi-subagents",
     "npm:pi-web-access",
     "npm:pi-nano-context",
     "npm:deword",
-    "npm:@narumitw/pi-codex-compact"
+    "npm:@narumitw/pi-codex-compact",
+    "npm:@henryqw/pi-herdr"
   ],
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.5.0",
   "theme": "light/dark",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6-luna",

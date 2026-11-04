@@ -1,22 +1,19 @@
 ## 环境信息
 
 - **语言**: 所有输出（包括思考过程、回复、代码注释和 commit 信息）一律使用简体中文
-- **操作系统**: Windows 11 | **AI 终端**:PowerShell | **用户终端**: PowerShell
-- **环境限制**: 无 Python 环境，避免使用 Python 相关命令 和 脚本
-- **已安装 CLI**: GitHub CLI（`gh`），涉及 GitHub 仓库操作时优先使用
 
 ## 编码规则
 
 1. **不要**做过多防御性编程、测试点到即止、最小化完成目标
 2. **禁止** 在实现需求时使用第三方依赖直接尝试逆向/反编译依赖，而是使用 context7 查看文档。除非用户明确要求了需要反编译以排查问题。
 3. 需要查找代码间的关系时，优先使用 `codegraph` MCP。
-3. **禁止** 编写 node 或 python 脚本以进行快捷的多步/复杂操作，除非用户明确要求编写 或 你是 PTC Mode。
+3. **禁止** 编写 node 或 python 脚本以进行快捷的多步/复杂操作，除非用户明确要求编写。
 4. 所有新增的代码片段优先加在尾部，不要影响 git merge。
 5. 若当前项目为 Java/Kotlin 语言，执行构建操作/检查代码错误时优先使用 Jetbrains Tool，其他语言则不使用。
 
 ## 命令执行策略
 
-存在权限系统管理你可使用的命令，除了以下可直接使用的命令之外，请你一条一条执行命令，不要让用户同时审批多条命令执行，请积极采纳系统返回的 `deny` 中包含的拒绝原因。
+存在权限系统管理你可使用的命令，除了以下可直接使用的命令之外，请你一次一次的执行命令，不要让用户同时审批多条命令执行，请完整阅读系统返回的 `deny` 中包含的拒绝原因。
 
 ### 允许直接使用的命令
 
@@ -66,3 +63,33 @@
 如需特定版本的文档，请使用 `resolve-library-id` 输出中的 `/org/project/version`（例如 `/vercel/next.js/v14.3.0`）。
 
 如果 Context7 出现配额错误（quota error），请告知用户并建议其设置 `CONTEXT7_API_KEY` 环境变量以获得更高使用额度。**不要**在未通知用户的情况下静默回退到训练数据进行回答。
+
+## Herdr 常用操作
+
+优先复用以下命令，仅在参数不明确或命令行为变化时查询 --help。操作前确认 `HERDR_ENV=1`，使用 `HERDR_PANE_ID` 等环境变量识别调用方。
+
+```powershell
+# 查看窗格、布局和代理
+herdr pane list
+herdr pane layout --pane <调用方窗格ID>
+herdr agent list
+
+# 在当前标签页创建子代理窗格，保留用户焦点
+herdr pane split --current --direction down --cwd "<当前目录>" --no-focus
+herdr agent start <代理名> --kind pi --pane <分割返回的pane_id> --timeout 60000
+
+# 委派、等待、读取结果
+herdr agent prompt <代理名> '<任务及允许操作的范围>' --wait --timeout 45000
+herdr agent wait <代理名> --until done --until blocked --timeout 45000
+herdr agent read <代理名> --source recent-unwrapped --lines 100
+
+# 配置与状态
+herdr status
+herdr server reload-config
+```
+
+- 宽窗格向右分割，窄窗格用 `--direction down`；继承当前目录，不猜测返回的窗格 ID。
+- Pi 初始化约需 45 秒；创建新窗格并启动 Pi 后，预留初始化时间，不要立即查询代理状态或发送任务。启动时使用 `--timeout 60000`。
+- `agent prompt` 会自动提交。遇到 `agent_prompt_stalled` 或等待超时，先读取输出，核对实际执行结果，避免重复发送任务。
+- 代理等待权限审批时，不代替用户批准。子代理默认保留供查看。
+- 客户端配置未更新时，在 Herdr 全局菜单执行 `reload config`。

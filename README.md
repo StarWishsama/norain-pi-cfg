@@ -15,7 +15,6 @@
 ### 核心能力
 
 - `@gotgenes/pi-permission-system`：权限控制、路径访问规则和操作确认
-- `@gotgenes/pi-subagents`：子代理
 - `@juicesharp/rpiv-ask-user-question`：向用户发起结构化问题
 - `pi-mcp-adapter`：接入 MCP 工具服务
 - `pi-nano-context`：上下文管理
@@ -45,7 +44,7 @@
 - [pi-turing-usage](https://github.com/StarWishsama/pi-turing-usage)：查询模型用量
 - [pi-norain-extension](https://github.com/StarWishsama/pi-norain-extension): 修改了启动 header
 - `@juicesharp/rpiv-warp`：Warp Terminal 辅助插件
-- `@narumitw/pi-herdr`：Herdr 辅助插件
+- `@henryqw/pi-herdr`：Herdr 辅助插件
 
 ## 配套服务
 
