@@ -29,7 +29,9 @@
     "npm:pi-nano-context",
     "npm:deword",
     "npm:@narumitw/pi-codex-compact",
-    "npm:@henryqw/pi-herdr"
+    "npm:@henryqw/pi-herdr",
+    "git:github.com/lennney/stop-that-shit",
+    "npm:pi-subagents"
   ],
   "lastChangelogVersion": "1.5.0",
   "theme": "light/dark",

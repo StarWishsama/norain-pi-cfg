@@ -45,6 +45,8 @@
 - [pi-norain-extension](https://github.com/StarWishsama/pi-norain-extension): 修改了启动 header
 - `@juicesharp/rpiv-warp`：Warp Terminal 辅助插件
 - `@henryqw/pi-herdr`：Herdr 辅助插件
+- `stop-that-shit`：控制任务范围，避免无依据的扩展和重复验证
+- `pi-subagents`：在用户授权后执行子代理委派与工作流
 
 ## 配套服务
 

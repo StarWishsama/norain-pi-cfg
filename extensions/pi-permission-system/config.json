@@ -21,13 +21,15 @@
     "read": "allow",
     "write": {
       "*": "ask",
-      "./.trellis/tasks/*": "allow",
-      "docs/comet/*": "allow"
+      ".trellis/tasks/*": "allow",
+      "docs/comet/*": "allow",
+      ".trellis/workspace/*": "allow"
     },
     "edit": {
       "*": "ask",
-      "./.trellis/tasks/*": "allow",
-      "docs/comet/*": "allow"
+      ".trellis/tasks/*": "allow",
+      "docs/comet/*": "allow",
+      ".trellis/workspace/*": "allow"
     },
     "ls": "allow",
     "codegraph_search": "allow",
@@ -42,7 +44,7 @@
     "resolve-library-id": "allow",
     "query-docs": "allow",
     "trellis_subagent": {
-      "*": { "action": "deny", "reason": "Use subagent instead" }
+      "*": { "action": "deny", "reason": "Use subagent/herdr instead" }
     },
     "codemode": "allow",
     "grep": "allow",
