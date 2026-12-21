@@ -4,6 +4,8 @@
   "permissionReviewLog": true,
   "yoloMode": false,
   "doublePressToConfirm": true,
+  "promptTimeoutMs": 120000,
+  "authorizerChain": ["permission-judge"],
   "piInfrastructureReadPaths": [
     "~/.pi/agent/**"
   ],
@@ -53,6 +55,10 @@
       "*": "ask",
       "cd *": "allow",
       "pwd": "allow",
+      "java -version": "allow",
+      "mvn -version": "allow",
+      "mvn -v": "allow",
+      "node -v": "allow",
       "ls": "allow",
       "dir": "allow",
       "ls *": "allow",
@@ -116,6 +122,8 @@
     },
     "powershell": {
       "*": "ask",
+      "mvn -v": "allow",
+      "node -v": "allow",
       "cd *": "allow",
       "pwd": "allow",
       "ls": "allow",
@@ -205,6 +213,8 @@
       "resolve-library-id": "allow",
       "query-docs": "allow",
       "context7-docs": "allow",
+      "moyu-lite": "allow",
+      "pi-subagents": "allow",
       "find-docs": "allow",
       "find-skills": "allow",
       "trellis-update-spec": "allow",
