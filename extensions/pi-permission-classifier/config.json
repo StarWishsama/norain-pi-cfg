@@ -1,0 +1,6 @@
+{
+  "mode": "llm",
+  "timeoutMs": 15000,
+  "verdicts": "allow-deny-defer",
+  "onError": "defer"
+}

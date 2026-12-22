@@ -1,7 +1,7 @@
 {
-  "workingAnim": "starfield",
-  "thinkingAnim": "starfield",
-  "toolAnim": "starfield",
+  "workingAnim": "brainstorm",
+  "thinkingAnim": "brainstorm",
+  "toolAnim": "brainstorm",
   "width": "full",
   "randomMode": false,
   "enabled": true

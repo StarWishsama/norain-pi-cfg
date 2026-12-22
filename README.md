@@ -8,6 +8,7 @@
 - `mcp.json`：MCP 服务配置
 - `pi-lsp.json`：TypeScript、Java 和 Vue 的 LSP 配置
 - `keybindings.json`、`zentui.json`、`pi-codex-compact.json`：快捷键、界面与压缩配置
+- `web-search.json`：网页搜索路由配置
 - `extensions/`：本地扩展配置
 - `AGENTS.md`：工作约定与编码规则
 
@@ -57,5 +58,3 @@
 从本机 `~/.pi/agent` 同步可公开的配置，不复制凭据、模型和提供商选择、本机代理、绝对路径和运行数据。权限配置保留仓库中较严格的写入和编辑确认规则。
 
 首次使用时需自行配置模型与认证，并安装 LSP 命令及 Node.js。MCP 中的 IDEA 和 Arthas 使用本地服务端口，须根据目标机器上的服务配置调整；DBX 和 CodeGraph 使用 `npx`。
-
-`extensions/pi-better-compaction/` 和 `extensions/pi-tool-display/` 保留已有配置，当前包列表未启用对应扩展。

@@ -1,0 +1,9 @@
+{
+  "toolActivation": "none",
+  "toolExposure": "deferred",
+  "summaryModel": "current:low",
+  "searchRouting": {
+    "providers": ["openai", "deepseek", "exa"],
+    "fallbackOn": ["unsupported", "transient", "quota", "network", "invalid-response"]
+  }
+}
